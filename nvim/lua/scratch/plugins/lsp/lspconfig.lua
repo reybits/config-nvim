@@ -96,6 +96,31 @@ return {
         })
 
         --
+        -- An Eclipse .classpath describes a whole Java project, so its
+        -- directory wins over the .git of a submodule inside it; the other
+        -- marker groups repeat nvim-lspconfig's defaults. The Gradle import
+        -- is off: jdtls cannot import an Android Gradle project. jdtls
+        -- imports during initialize, before didChangeConfiguration, so the
+        -- switch also goes in initializationOptions.
+        --
+        local jdtls_settings = {
+            java = {
+                import = {
+                    gradle = { enabled = false },
+                },
+            },
+        }
+        vim.lsp.config("jdtls", {
+            root_markers = {
+                { ".classpath" },
+                { "mvnw", "gradlew", "settings.gradle", "settings.gradle.kts", ".git" },
+                { "build.xml", "pom.xml", "build.gradle", "build.gradle.kts" },
+            },
+            settings = jdtls_settings,
+            init_options = { settings = jdtls_settings },
+        })
+
+        --
         -- Enable specific LSP servers.
         -- LSP servers installed via mason.nvim and configured via lspconfig.
         --

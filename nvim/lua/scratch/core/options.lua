@@ -14,6 +14,9 @@ vim.g.loaded_ruby_provider = 0
 vim.g.loaded_perl_provider = 0
 vim.g.loaded_node_provider = 0
 
+--- blink indent ---------------------------------------------------------------
+vim.g.blink_indent_enabled = false
+
 --- enable ui2 -----------------------------------------------------------------
 -- ui2 + cmdheight=0 hide the command line when idle and show it as a floating
 -- overlay only while a command is being typed. Both are marked EXPERIMENTAL

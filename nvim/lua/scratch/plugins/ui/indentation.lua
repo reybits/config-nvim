@@ -1,22 +1,3 @@
---[[
-local exclude_filetypes = {
-    "aerial",
-    "alpha",
-    "dashboard",
-    "help",
-    "lazy",
-    "lazyterm",
-    "mason",
-    "neo-tree",
-    "notify",
-    "nvimtree",
-    "oil",
-    "oil_preview",
-    "toggleterm",
-    "trouble",
-}
---]]
-
 local ToggleOption = require("scratch.core.toggleopt")
 
 ToggleOption.new({

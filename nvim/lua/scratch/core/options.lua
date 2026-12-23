@@ -63,7 +63,7 @@ vim.opt.breakindent = true -- Enable break indent
 vim.opt.smartcase = true -- Case-insensitive searching UNLESS \C or capital in search
 vim.opt.ignorecase = true -- Case-insensitive searching UNLESS \C or capital in search
 
-vim.opt.cc = { 81, 101 } -- Column marker
+vim.opt.cc = "81,101" -- Column marker
 vim.opt.wrap = false -- Don't wrap wide lines
 
 -- INFO: Commented out to use the default shell (vim.env.SHELL)

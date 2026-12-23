@@ -15,7 +15,7 @@ local toggle_autoformat = ToggleOption.new({
 return {
     "stevearc/conform.nvim",
     dependencies = {
-        "williamboman/mason.nvim",
+        "mason-org/mason.nvim",
     },
     event = {
         "BufWritePre",

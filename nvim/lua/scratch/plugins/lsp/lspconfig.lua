@@ -18,13 +18,7 @@ return {
         -- (~/.local/state/nvim/lsp.log) to grow unboundedly. Real LSP issues
         -- are still surfaced via vim.notify and diagnostics.
         --
-        if vim.lsp.log ~= nil then
-            vim.lsp.log.set_level(vim.log.levels.OFF)
-        else
-            -- TODO: Remove else part once Neovim 0.12+ is released.
-            ---@diagnostic disable-next-line: deprecated
-            vim.lsp.set_log_level(vim.log.levels.OFF)
-        end
+        vim.lsp.log.set_level(vim.log.levels.OFF)
 
         --
         -- Set up custom diagnostic signs using icons from scratch.core.helpers.
@@ -136,13 +130,6 @@ return {
             "quick_lint_js",
         })
 
-        -- TODO: Remove once Neovim 0.12+ is released.
-        if vim.lsp.inline_completion == nil then
-            local msg = "Inline Completion is not supported."
-            vim.notify(msg, vim.log.levels.WARN)
-            vim.print(msg .. " Update to Neovim 0.12+ to use this feature.")
-        end
-
         local _blink_autocmds_created = false
         local _inline_was_enabled = true
 
@@ -196,7 +183,7 @@ return {
             -- <m-l>   - Accept the next word of the current suggestion.
             -- <m-j>   - Accept the next line of the current suggestion.
             -- <C-e>   - Dismiss the current suggestion.
-            if client.name == "copilot" and vim.lsp.inline_completion ~= nil then
+            if client.name == "copilot" then
                 -- Enable inline completion globally by default.
                 vim.lsp.inline_completion.enable(true)
 

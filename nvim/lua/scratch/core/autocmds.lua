@@ -307,6 +307,7 @@ vim.api.nvim_create_autocmd("FileType", {
     group = augroup("block_git_globals"),
     pattern = { "gitcommit", "Neogit*" },
     callback = function(ev)
+        -- stylua: ignore
         local suffixes = {
             "gg", "gG",                 -- neogit
             "gl", "gL",                 -- neogit log / vim-flog

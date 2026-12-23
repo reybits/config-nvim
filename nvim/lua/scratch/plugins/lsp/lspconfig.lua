@@ -15,8 +15,8 @@ return {
         --
         -- Disable LSP logging. Neovim's RPC layer logs all LSP server stderr
         -- output (e.g., clangd info messages) as ERROR, causing the log file
-        -- (~/.local/state/nvim/lsp.log) to grow unboundedly. Real LSP issues
-        -- are still surfaced via vim.notify and diagnostics.
+        -- (~/.local/state/nvim/logs/lsp.log) to grow unboundedly. Real LSP
+        -- issues are still surfaced via vim.notify and diagnostics.
         --
         vim.lsp.log.set_level(vim.log.levels.OFF)
 

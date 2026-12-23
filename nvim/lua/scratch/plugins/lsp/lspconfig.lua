@@ -344,7 +344,7 @@ return {
                     end
 
                     -- clangd expects TextDocumentIdentifier (uri at root)
-                    local params = { uri = vim.uri_from_bufnr(buf) }
+                    local params = { uri = vim.uri.from_buf(buf) }
                     ---@diagnostic disable-next-line: param-type-mismatch
                     clangd:request("textDocument/switchSourceHeader", params, function(err, result)
                         if err then
@@ -359,7 +359,7 @@ return {
 
                         local target = type(result) == "table" and result[1] or result
                         if target then
-                            vim.cmd("edit " .. vim.uri_to_fname(target))
+                            vim.cmd("edit " .. vim.uri.to_fname(target))
                         end
                     end, buf)
                 end, "Switch Source/Header")

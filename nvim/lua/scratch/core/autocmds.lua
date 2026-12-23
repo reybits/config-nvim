@@ -33,7 +33,7 @@ local function toggle_vifm_terminal()
         vifm_term = buf
 
         vim.api.nvim_create_autocmd("TermClose", {
-            buffer = buf,
+            buf = buf,
             once = true,
             callback = function()
                 vifm_term = nil
@@ -292,7 +292,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
     desc = "Highlight when yanking (copying) text",
     group = augroup("highlight-yank"),
     callback = function()
-        vim.hl.on_yank()
+        vim.hl.hl_op()
     end,
 })
 

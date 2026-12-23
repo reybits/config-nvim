@@ -4,8 +4,8 @@ local M = {}
 M.toggle_find_files = function(opts, show_ignore, show_hidden)
     opts = opts or {}
 
-    show_ignore = vim.F.if_nil(show_ignore, false)
-    show_hidden = vim.F.if_nil(show_hidden, false)
+    show_ignore = vim.nonnil(show_ignore, false)
+    show_hidden = vim.nonnil(show_hidden, false)
 
     opts.attach_mappings = function(_, map)
         map({ "n", "i" }, "<m-i>", function(prompt_bufnr)
